@@ -29,6 +29,15 @@ save_table(as.data.frame(table(food$split, food$eligibility,
                                dnn = c("period","eligibility"))), "inclusion")
 d <- subset(food, eligibility == "eligible" & split != "burn-in")
 stopifnot(all(is.na(d$gap) == (d$no_history == 1)), all(d$gap > 0, na.rm = TRUE))
+# Check every modeled row against the preceding license record. A few
+# excluded rows have city history outside the filtered retail extract.
+in_model <- food$eligibility == "eligible" & food$split != "burn-in"
+prev_count <- c(0,head(food$criticalCount,-1))
+prev_count[!same_license] <- 0
+stopifnot(all(d$no_history == !same_license[in_model]),
+          all(d$pastCritical == prev_count[in_model]),
+          all(last_day[in_model & same_license] < food$month[in_model & same_license]),
+          !anyDuplicated(d[c("License","month")]))
 d$facility <- factor(d$facility, c("Restaurant","Grocery store","Other"))
 d$risk <- factor(d$risk, c("High","Medium","Low"))
 d$extra <- pmax(d$pastCritical - 1, 0)
@@ -222,3 +231,6 @@ attr(attr(final$model, "terms"), ".Environment") <- baseenv()
 saveRDS(final, "results/ranking_model.rds")
 restored <- readRDS("results/ranking_model.rds")
 stopifnot(max(abs(score(restored, test) - test$p)) < 1e-10)
+
+# Post-selection model checks. These do not change the fitted rankings.
+source("analysis/05_checks.R", local=TRUE)
