@@ -1,0 +1,4 @@
+"hypothesis","chi_square","df","p"
+"Different time shapes on log odds",2.87926168032469,3,0.410617683799748
+"Nonlinearity in either history group",2.77553487080141,4,0.596063166499207
+"Any elapsed time contribution",7.40946467569118,6,0.284633118025485

@@ -1,0 +1,13 @@
+"period","eligibility","Freq"
+"burn-in","eligible",5247
+"test","eligible",4429
+"train","eligible",9480
+"valid","eligible",4313
+"burn-in","license age starts after cutoff",10
+"test","license age starts after cutoff",5
+"train","license age starts after cutoff",19
+"valid","license age starts after cutoff",2
+"burn-in","repeat in month",35
+"test","repeat in month",2
+"train","repeat in month",5
+"valid","repeat in month",4

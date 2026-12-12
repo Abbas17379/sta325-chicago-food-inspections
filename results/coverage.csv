@@ -1,0 +1,6 @@
+"measure","model_top100_weight","previous_top100_weight","longest_top100_weight"
+"slots",600,600,600
+"unknown",88,0,0
+"previous",273,454,55.5
+"expected",134.684554145942,109.138669257481,70.3626848983328
+"recorded",134,128.32967032967,63

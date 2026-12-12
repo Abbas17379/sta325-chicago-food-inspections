@@ -1,0 +1,110 @@
+---
+format:
+  docx: default
+  pdf:
+    fontsize: 12pt
+    geometry: margin=1in
+    papersize: letter
+---
+
+## Methodology
+
+### What can a scheduler know at the start of a month?
+
+The Chicago Department of Public Health (CDPH) can choose which routine visits to prioritize. We estimate the probability that an inspector will record at least one critical violation at each establishment’s next visit. Multiple critical violations at one visit count once because the decision allocates one inspection slot per license.
+
+We used the [City of Chicago’s records](https://github.com/Chicago/food-inspections-evaluation/tree/master/DATA) and the [team’s cleaned file](https://github.com/eva163x/well-contamination/blob/6fce45593c70ba28787b964cc9965a22529421d5/sta325-project-scratch.qmd). Removing 16 duplicate license-days left 23,551 visits. We used 5,292 visits from September 2011 through August 2012 only to establish prior history. Of the remaining visits, we excluded 11 repeat visits within a license-month and 26 whose recorded license age implied a start after the month opened. We retained the first visit per eligible license-month.
+
+We reconstructed license age and time since the last routine visit at the **first of each month**, assuming facility type and risk class were already known and stable. We capped known waits at 24 months. A first record means history is unavailable. We discarded the city’s two-year placeholder, set past-visit terms to zero and included a separate indicator for missing history. Earlier visits can update history in later months.
+
+### The fitted ranking equation
+
+Logistic regression gives a probability between zero and one for this binary outcome. Its coefficients describe adjusted associations. For a visit with estimated probability $\hat p$, the selected model, rounded to three decimals, was
+
+$$
+\begin{aligned}
+\log\frac{\hat p}{1-\hat p} ={} & -2.395 + 0.232G - 0.264O - 0.594M - 0.843L \\
+& - 0.011(A-5) - 0.054F + 0.241C + 0.290E \\
+& + 0.411\ln(1+S) + 0.388\ln(1+N) + 0.851U .
+\end{aligned}
+$$
+
+$G$ and $O$ indicate a grocery or other facility relative to a restaurant. $M$ and $L$ indicate medium or low risk relative to high risk. $A$ is license age in years. At the last visit, $F$ indicates failure, $C$ indicates any critical violation, $E$ counts critical violations beyond the first, and $S$ and $N$ count serious and minor violations. $U$ marks unavailable history.
+
+Separating the first critical finding allows its contribution to differ from later ones. Logarithms reduce the influence of unusually large counts. We assumed additive effects on the log odds and a linear age term because observed rates varied little with age. Older licenses have approximate ages, and failure overlaps with serious counts. We therefore interpret predictions for realistic combinations of these characteristics.
+
+For example, consider a high-risk restaurant with a five-year license and three prior minor violations, no serious violations and no outright failure. The ranking equation gives 13.5% with no prior critical violation and 16.6% with one. This 3.1 percentage point gap holds across waits because the selection procedure below dropped elapsed time.
+
+{{< pagebreak >}}
+
+### How we chose the ranking model
+
+We fit 13 logistic models on 9,480 visits from September 2012 through December 2013. We compared them on 4,313 visits from January through June 2014. The first model omitted elapsed time. The others used a straight line or a natural cubic spline with two through six degrees of freedom. For each shape we fit a common time trend and a version allowing the trend to differ after a critical finding. Unknown histories contribute zero to all time terms.
+
+We compared validation log loss, which penalizes confident errors and uses every probability. Choosing a model by the first 100 visits alone would use relatively little validation data. We preferred the fewest coefficients within one paired standard error of the minimum, comparing losses on the same visits and grouping repeated visits by license. This simplicity rule limits the cost of fitting extra bends to chance variation.
+
+The best shared curve used six degrees of freedom (loss 0.47314). A shared line scored 0.47342 and omitting time scored 0.47348. The penalty for omitting time was 0.00034, smaller than its paired standard error of 0.00084. We refit the 12-coefficient model on all 13,793 development visits and froze its coefficients. The July–December 2014 outcomes played no role in fitting or selecting the model. Earlier descriptive plots summarized the full file.
+
+### How long should a past finding affect priority?
+
+For this separate inference question, we fit the same development data with a flexible time effect. Let $B(t)$ be a natural cubic spline with three degrees of freedom, centered at 12 months. We added $B(t)^\top\gamma + C B(t)^\top\delta$ to the model and re-estimated every coefficient. The second term lets a prior critical finding change the time trend. Knots at 9 and 13 months allow curvature near common waits. Natural boundary constraints at 0 and 24 months limit bending near sparse extremes. Only six development visits followed a critical finding by less than three months, so we avoid a one-month comparison.
+
+We tested the interaction coefficients jointly and compared the fitted probabilities at six and twelve months. We used license-clustered standard errors to account for repeat visits, treating licenses as independent. For probability differences, we propagated uncertainty through both predictions using their shared coefficient covariance. The resulting 95% intervals describe individual comparisons. The global tests guide our recommendation because selecting a cutoff from several comparisons could amplify noise.
+
+Two checks help distinguish ranking quality from probability accuracy. We compare the predicted and recorded fractions in ten equally sized groups ordered by the score. We also compare probability errors with a constant forecast equal to the development event rate. These checks matter because even a useful ordering can give a poor forecast of staffing needs if inspection outcomes shift over time.
+
+{{< pagebreak >}}
+
+### How we compared scheduling rules
+
+We treated each month’s observed visits as a proxy for that month’s eligible list. Each of six test months had 476 to 908 candidates. We compared the same hypothetical budget of **100 priority slots** per month, assuming similar cost per visit. The primary measure was the mean number of those visits with at least one recorded critical violation. It directly measures what schedulers gain for a fixed workload. Counting days saved would require a calendar of feasible alternative dates and assumptions about whether the findings would persist.
+
+**Longest wait first** ranks by months since the last routine visit. **Prior critical first** places licenses with a critical finding at their last visit ahead of the rest, then orders each group by longest wait. Both put unknown waits last within a group. **Model first** sorts by predicted probability. With equal costs, taking the largest probabilities maximizes the expected number of positive visits if those probabilities are accurate. For ties crossing a cutoff we average all random orderings. For example, if three slots remain for six tied visits, each contributes half its outcome.
+
+We repeated the comparison at 25 and 50 slots. For uncertainty at 100 slots, we drew 2,000 bootstrap samples of the 4,377 test licenses with replacement. Each draw kept a license’s visits together and reranked all three rules in the same six months. The middle 95% of the paired differences gives an interval conditional on these months and the fitted model. It excludes uncertainty from model selection and future changes in inspection practice.
+
+We also examined how the rules treat a license with no prior record. To separate the effect of reserving access from the effect of ranking, we repeated the comparison with the same share of places protected for that group under all three rules. This secondary analysis explores one possible safeguard. A department would need to set the actual allocation using its own eligibility and deadline requirements.
+
+## Results
+
+### The model separates risk modestly
+
+Of 4,429 test visits, 664 had a critical finding (15.0%). The model assigned an average probability of 13.8%. Its area under the ROC curve was 0.601. In a random pair consisting of one visit with a critical finding and one without, the model ranked the positive visit higher about 60% of the time, counting ties as half. Giving every visit the development rate of 14.9% scored 0.4226 in log loss and 0.1274 in mean squared probability error. The model improved those scores to 0.4146 and 0.1252, respectively.
+
+Figure 1 shows that the highest tenth of scores averaged 23.9% predicted versus 23.0% observed. The lowest tenth averaged 6.6% versus 8.6%. Performance also shifted by month. In November the model predicted 15.1% and inspectors recorded 8.8%. CDPH should compare predicted and observed rates each month before relying on the scores for staffing estimates.
+
+{{< pagebreak >}}
+
+![](figures/calibration.png){width=5.65in}
+
+*Figure 1. Each dot represents one tenth of the test visits ordered by score. Points above the dashed line indicate that inspectors recorded more positive visits than predicted.*
+
+### A prior finding can guide a tie, but when should it expire?
+
+Figure 2 compares high-risk restaurants with five-year licenses, three prior minor violations, no serious violations and no outright failure. At twelve months, estimated risk was 18.3% after one critical violation and 13.7% after none. The adjusted gap was **4.6 percentage points** (95% interval 1.2 to 7.9). With equal deadlines and otherwise similar histories, both models would move the establishment with the prior critical finding ahead.
+
+![](figures/time.png){width=5.65in}
+
+*Figure 2. Adjusted probabilities from the separate time model. Shading shows pointwise 95% intervals. Dots mark the six- and twelve-month comparisons.*
+
+From six to twelve months, the estimated increase was 5.0 points after a critical finding (0.6 to 9.5) and 0.9 points without one (−0.8 to 2.5). A change within one group does not establish a difference between groups. The joint test for different time trends gave $\chi^2_3=2.88$, $p=0.411$. Tests for curvature ($p=0.596$) and all time terms ($p=0.285$) also gave weak evidence. We would retain prior findings as a priority signal, with no automatic expiration month or delay based on this curve.
+
+{{< pagebreak >}}
+
+### How many positive visits did each rule reach?
+
+Figure 3 shows why the choice of comparison matters. Over six months the model reached 134 visits with a critical finding in 600 slots. Prior critical first reached an expected 128.3 after averaging ties, and longest wait first reached 63. At 25 and 50 slots the monthly means were 8.0 and 12.7 for the model, 6.0 and 12.1 for prior critical first, and 3.2 and 5.0 for longest wait first.
+
+![](figures/yield.png){width=5.95in}
+
+*Figure 3. Average number of visits with a recorded critical violation among the first 1 to 100 visits per month in July–December 2014. Each month contributes equally.*
+
+The model averaged **22.33 positive visits per 100**. It gained 11.83 over longest wait first (95% interval 7.27 to 15.24) and 0.95 over prior critical first (−1.94 to 4.44). Prior critical first led in July and August. The model led in the other four months. The evidence leaves room for either of these two rules to perform better.
+
+### Which visits would change?
+
+The two wait-based rules gave no priority slots to the 784 visits without recorded history, including 132 with a critical finding. The model gave them 88 slots and reached 20 positive visits there. That is a change in coverage. The model simultaneously selected only 273 of the 454 visits with a prior critical finding, while prior critical first selected all 454.
+
+In an exploratory check, we reserved slots for unknown histories in proportion to their monthly share, rounding to whole slots. The model ranked within each pool and the simple rules drew unknown histories at random. With 111 reserved slots over six months, the model averaged 22.7, prior critical first 22.4 and longest wait first 11.1. We recommend piloting **prior critical first with protected access for missing histories** after required deadlines are honored. Compare it with model ranking under the same constraints using current eligible lists. Track findings per 100, overdue visits and coverage monthly.
+
+Only inspected licenses appear here. Timing and inspector practices may affect recorded outcomes, as [Singh and colleagues](https://conference2022.eaamo.org/papers/singh-5.pdf) discuss. A prospective comparison with current records is needed to measure actual time saved or health effects.
