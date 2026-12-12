@@ -1,14 +1,6 @@
 # Chicago routine food inspections
 
-This package contains the methods, inference and scheduling sections for Abbas Naqvi and Rithika Saravanan. Start with the five-page report and the speaker notes. The third figure in the report uses every slot through 100. The presentation samples that curve every five slots for readability.
-
-## Recording plan
-
-Abbas covers slides 1–7 in about 5 minutes 30 seconds. Rithika covers slides 8–12 in about 4 minutes 50 seconds. That leaves 9 minutes 40 seconds for the introduction, Eva’s data and EDA, Ghina’s conclusion, and transitions. The opening question can follow Eva’s final plot. All slides have speaker notes and source references.
-
-- [Google Slides](https://docs.google.com/presentation/d/1POWfG_djCWQlDk758bMYguEJHqrrMweM6NzSw0tunAY/edit)
-- [Google Sheets chart data](https://docs.google.com/spreadsheets/d/17vswxQW0RnebIk_zqeV37oIV1adUMtSgcq9RNKYiybQ/edit)
-- The presentation folder contains a portable PowerPoint with editable charts and notes plus a recording guide. Both Google files inherit their existing folder access. The local copy works independently.
+The [full report](../final/Chicago_Final_Report.pdf), [22 slides](../final/Chicago_Slides.pdf) and [recording guide](../final/Chicago_Recording_Guide.pdf) combine the work of all four speakers. The scheduling comparison is on slides 15–18. The analysis below reproduces the modeling and scheduling results, including Figures 5–7 in the report.
 
 ## Reproducing the results
 
@@ -31,7 +23,7 @@ The input is Eva’s unchanged [food_clean.csv](https://github.com/eva163x/well-
 - 05_checks.R runs at the end of 01_model.R. It evaluates alternative transformations, drops the five most influential licenses one at a time, and checks whether the 12-month contrast depends on spline flexibility. It exports the development design used by the Python step. The R pipeline verifies that each modeled record has a unique license-month and that prior critical counts agree with its preceding license record. Three first appearances with city history outside the retail extract were either in the history year or excluded by license age. They do not enter the fitted or test samples.
 - 06_benchmarks.py runs separately. It compares additional models on the original validation months. The R analysis reproduces the main results without this step.
 
-## Reproducing slide 5
+## Reproducing the classifier comparison on slide 12
 
 From the same folder, after running the R script, run these two commands in a Python environment.
 
@@ -48,12 +40,11 @@ Tested with Python 3.12, NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.10.0. Diff
 
 ## Files the group can reuse
 
-- modeling-scheduling.qmd contains the editable report section with relative figure paths. Its numbers describe this exact release. Recheck them if the data change. In a combined Quarto report, keep one YAML header and renumber the three figure references to follow Eva’s. The supplied PDF and DOCX have a controlled five-page layout. Pagination can change under a different report template.
+- [modeling-scheduling.qmd](../modeling-scheduling.qmd) contains the original methods and results section. The full team report is available in [Word](../final/Chicago_Final_Report.docx?raw=true).
 - results/validation.csv shows all 13 candidate fits, while final_coefficients.csv and inference_coefficients.csv give the two different models. The final fit is saved in ranking_model.rds. A saved model expects the transformed predictors defined by 01_model.R.
 - results/risk_differences.csv, wald.csv, time_support.csv and time_curves.csv give the adjusted comparisons, tests, count support and 95% pointwise bands. ranking_profiles.csv gives the simpler model’s estimates.
 - results/test_predictions.csv contains one probability per eligible inspection ID. Join this file by ID, never row position. test_exclusions.csv explains the other seven test visits. Results for repeated licenses remain in time order.
 - results/queues.csv and rank_audit.csv provide the inputs, scores, ties and selections. The recorded outcome in each audit file is for evaluation only. monthly_100.csv and yield_curve.csv include the two sensitivity rules. paired_intervals.csv gives the primary comparisons and uncertainty. coverage_sensitivity.csv contains the protected-slot results.
-- The modeling and scheduling sections go between Eva’s data discussion and Ghina’s conclusion. The standalone report covers those two sections only.
 
 ## Interpretation
 

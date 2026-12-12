@@ -2,22 +2,32 @@
 
 This STA 325 project asks which establishments the Chicago Department of Public Health should visit first when it has 100 priority slots. We compare three scheduling rules on the same six monthly lists of routine inspections from July through December 2014.
 
-The team switched from well contamination to food inspections. The original repository and RStudio project still use the earlier name.
+## Final team files
 
-## Project files
+[Download the complete package](final/Chicago_Final_Package.zip?raw=true) with the report, presentation, timed guide and four individual slide and script pairs.
 
-| Material | View on GitHub | Editable files |
+| Material | View | Editable copy |
 | --- | --- | --- |
-| Modeling and scheduling slides | [12-slide PDF](presentation/Chicago_Inspections.pdf) | [PowerPoint with speaker notes](presentation/Chicago_Inspections.pptx) · [Google Slides](https://docs.google.com/presentation/d/1POWfG_djCWQlDk758bMYguEJHqrrMweM6NzSw0tunAY/edit) |
-| Methods and results | [Five-page PDF](report/Chicago_Report.pdf) | [Word](report/Chicago_Report.docx) · [Quarto](modeling-scheduling.qmd) |
-| Recording script and questions | [Rehearsal guide](presentation/Chicago_Rehearsal.pdf) | [Word](presentation/Chicago_Rehearsal.docx) |
-| Chart data | [Figures](figures/) · [Results](results/) | [Excel](presentation/Chicago_Chart_Data.xlsx) · [Google Sheets](https://docs.google.com/spreadsheets/d/17vswxQW0RnebIk_zqeV37oIV1adUMtSgcq9RNKYiybQ/edit) |
-| Data and exploration | [Eva’s data preparation and EDA](sta325-project-scratch.qmd) | [Cleaned CSV](data/food_clean.csv) |
-| Analysis | [Run instructions and file guide](analysis/README.md) | [Run the R analysis](run_analysis.R) · [Python comparisons](analysis/06_benchmarks.py) |
+| Full report | [Nine-page PDF](final/Chicago_Final_Report.pdf) | [Word](final/Chicago_Final_Report.docx?raw=true) |
+| Team presentation | [22-slide PDF](final/Chicago_Slides.pdf) | [PowerPoint with speaker notes](final/Chicago_Slides.pptx?raw=true) |
+| Timed speaker notes | [Recording guide](final/Chicago_Recording_Guide.pdf) | [Individual recording folders](final/recording/) |
 
-[Download the modeling and scheduling package](downloads/Chicago_STA325.zip?raw=true) for the report, PowerPoint, rehearsal guide, cleaned data, scripts, fitted model and results. The PDFs above open directly on GitHub. Google editing access depends on the team’s sharing settings.
+## Recording order
 
-In the 12-slide section, Abbas covers slides 1–7 and Rithika covers 8–12. The combined target is 10 minutes 20 seconds. Insert these sections after Eva’s data discussion and before Ghina’s conclusion. The report is a five-page contribution to the group paper. Use the linked methods and results files above for this section. The original project template is separate.
+Each script starts at 0:00 on its own clock. The targets add up to 19 minutes, leaving a minute for transitions. Record the slides full screen, read the paragraphs and keep the handoff at the end of each section.
+
+| Speaker | Slides | Section | Target | Files |
+| --- | --- | --- | ---: | --- |
+| Eva | 1–9 | Introduction, data and exploratory analysis | 6:00 | [Slides](final/recording/01_Eva/01_Eva_Slides.pdf) · [Script](final/recording/01_Eva/01_Eva_Script.pdf) |
+| Abbas | 10–14 | Modeling and inference | 5:30 | [Slides](final/recording/02_Abbas/02_Abbas_Slides.pdf) · [Script](final/recording/02_Abbas/02_Abbas_Script.pdf) |
+| Rithika | 15–18 | Scheduling and results | 4:30 | [Slides](final/recording/03_Rithika/03_Rithika_Slides.pdf) · [Script](final/recording/03_Rithika/03_Rithika_Script.pdf) |
+| Ghina | 19–22 | Conclusions and pilot | 3:00 | [Slides](final/recording/04_Ghina/04_Ghina_Slides.pdf) · [Script](final/recording/04_Ghina/04_Ghina_Script.pdf) |
+
+The [final folder](final/) contains the complete group project. The earlier five-page report in [report](report/) and the 12-slide presentation in [presentation](presentation/) cover only the modeling and scheduling work.
+
+## Analysis files
+
+[Data preparation and exploration](sta325-project-scratch.qmd) · [Cleaned visits](data/food_clean.csv) · [Run instructions](analysis/README.md) · [Results](results/) · [Chart data](presentation/Chicago_Chart_Data.xlsx?raw=true)
 
 ## What the comparison showed
 
@@ -58,7 +68,7 @@ The analysis uses standard R and its bundled splines package. It starts from the
 3. [Figures](analysis/03_figures.R) plots the time curves, calibration, cumulative results and monthly comparisons.
 4. [Coverage](analysis/04_coverage.R) examines protected slots for licenses with no recorded history.
 5. [Model checks](analysis/05_checks.R) runs inside the first step and examines age, violation counts, influential observations and the time interaction.
-6. [Additional classifiers](analysis/06_benchmarks.py) reproduces slide 5. After the R analysis, run the following in a Python environment.
+6. [Additional classifiers](analysis/06_benchmarks.py) reproduces the classifier comparison on slide 12. After the R analysis, run the following in a Python environment.
 
 ```sh
 python3 -m pip install -r analysis/requirements.txt
