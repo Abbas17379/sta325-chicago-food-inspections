@@ -73,12 +73,11 @@ Of 4,429 test visits, 664 had a critical finding (15.0%). The model assigned an 
 
 We sorted visits by score into ten equal-sized groups. In Figure 1, the highest tenth averaged 23.9% predicted versus 23.0% observed. The lowest tenth averaged 6.6% versus 8.6%. Performance also shifted by month. In November the model predicted 15.1% and inspectors recorded 8.8%. CDPH should check calibration monthly before forecasting workloads.
 
-
 To check whether a few visits drove the fit, we used Cook’s distance to flag influential observations. We refit five times, each time excluding one of the five licenses with the largest values. Mean absolute changes across development predictions stayed below 0.08 percentage points, though one prediction shifted by 4.05 points. Individual close calls warrant review.
 
 {{< pagebreak >}}
 
-![](figures/calibration.png){width=5.65in}
+![](figures/calibration.png){width="5.65in"}
 
 *Figure 1. Each dot represents one tenth of the test visits ordered by score. Points above the dashed line indicate that inspectors recorded more positive visits than predicted.*
 
@@ -86,7 +85,7 @@ To check whether a few visits drove the fit, we used Cook’s distance to flag i
 
 Figure 2 compares high-risk restaurants with five-year licenses, three prior minor violations, no serious violations and no outright failure. At twelve months, estimated risk was 18.3% after one critical violation and 13.7% after none. The adjusted gap was **4.6 percentage points** (95% interval 1.2 to 7.9). With equal deadlines and otherwise similar histories, both models would move the establishment with the prior critical finding ahead.
 
-![](figures/time.png){width=5.65in}
+![](figures/time.png){width="5.65in"}
 
 *Figure 2. Adjusted probabilities from the separate time model. Shading shows pointwise 95% intervals. Dots mark the six- and twelve-month comparisons.*
 
@@ -98,7 +97,7 @@ Across splines with two to six degrees of freedom, the twelve-month gap ranged f
 
 Figure 3 shows why the choice of comparison matters. Over six months the model reached 134 visits with a critical finding in 600 slots. Prior critical first reached an expected 128.3 after averaging ties, and longest wait first reached 63. At 25 and 50 slots the monthly means were 8.0 and 12.7 for the model, 6.0 and 12.1 for prior critical first, and 3.2 and 5.0 for longest wait first.
 
-![](figures/yield.png){width=5.95in}
+![](figures/yield.png){width="5.95in"}
 
 *Figure 3. Average number of visits with a recorded critical violation among the first 1 to 100 visits per month in July–December 2014. Each month contributes equally.*
 
